@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       # Stará kopie webu zůstává v repu, ale nepublikuje se
       - run: rm -rf servis-pc-web servis-pc-web.zip
+      - run: ./build-css.sh
+      - run: rm -rf tests tailwind.config.js build-css.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

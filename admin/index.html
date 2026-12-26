@@ -8,19 +8,7 @@
     <title>Admin | Opravím počítač</title>
     <link rel="icon" type="image/png" href="../assets/favicon.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         /* Smooth view transitions */
         .view-transition {
@@ -225,6 +213,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 
 <body class="font-sans antialiased animated-gradient min-h-screen">
@@ -1834,6 +1823,7 @@
                         return;
                     }
                     clientId = newClient.id;
+                    selectedClient = newClient; // opakované uložení nezaloží klienta znovu
                 }
 
                 if (!clientId) {
@@ -1845,6 +1835,7 @@
                 // 2 & 3. Save Order (Create or Update)
                 const total_price = currentOrderItems.reduce((sum, i) => sum + (i.quantity * i.unitPrice), 0);
                 let orderId;
+                let oldItemIds = [];
                 
                 if (currentEditingOrderId) {
                     // UPDATE existing
@@ -1868,8 +1859,18 @@
                     }
                     orderId = order.id;
 
-                    // DELETE old items
-                    await supabase.from('order_items').delete().eq('order_id', orderId);
+                    // Staré položky smažeme až po uložení nových
+                    const { data: oldItems, error: oldItemsErr } = await supabase
+                        .from('order_items')
+                        .select('id')
+                        .eq('order_id', orderId);
+
+                    if (oldItemsErr) {
+                        saveError.textContent = 'Položky se nepodařilo uložit, původní zůstaly beze změny. Zkuste to znovu: ' + oldItemsErr.message;
+                        saveError.classList.remove('hidden');
+                        return;
+                    }
+                    oldItemIds = oldItems.map(i => i.id);
 
                 } else {
                     // INSERT new
@@ -1894,6 +1895,7 @@
                         return;
                     }
                     orderId = order.id;
+                    currentEditingOrderId = orderId; // opakované uložení nezaloží zakázku znovu
                 }
 
                 // 4. Save Order Items
@@ -1914,7 +1916,21 @@
                         .insert(itemsToSave);
 
                     if (itemsErr) {
-                        saveError.textContent = 'Zakázka uložena/aktualizována, ale položky selhaly: ' + itemsErr.message;
+                        saveError.textContent = 'Nové položky se nepodařilo uložit, zkuste to znovu: ' + itemsErr.message;
+                        saveError.classList.remove('hidden');
+                        return;
+                    }
+                }
+
+                // 5. Delete old items
+                if (oldItemIds.length > 0) {
+                    const { error: deleteErr } = await supabase
+                        .from('order_items')
+                        .delete()
+                        .in('id', oldItemIds);
+
+                    if (deleteErr) {
+                        saveError.textContent = 'Nové položky jsou uložené, ale staré se nepodařilo smazat. Uložte zakázku znovu: ' + deleteErr.message;
                         saveError.classList.remove('hidden');
                         return;
                     }

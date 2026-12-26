@@ -16,24 +16,7 @@
     <meta property="og:image" content="https://opravimpocitac.cz/assets/og-image.jpg">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: '#0f172a', // Slate 900
-                        secondary: '#ea580c', // Orange 600
-                        accent: '#38bdf8', // Sky 400
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -61,6 +44,7 @@
             /* Orange 600 */
         }
     </style>
+    <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
@@ -166,7 +150,7 @@
                         zprostředkuje doručení zprávy na e‑mail. Zpracuje údaje, které odešlete ve formuláři. Další
                         informace viz zásady dané služby.</li>
                     <li><strong>Poskytovatelé obsahu webu</strong> – web běží na GitHub Pages a načítá písma z Google
-                        Fonts a styly z Tailwind CDN. Tito poskytovatelé při načtení stránky zpracují vaši IP
+                        Fonts. Tito poskytovatelé při načtení stránky zpracují vaši IP
                         adresu.</li>
                 </ul>
 
