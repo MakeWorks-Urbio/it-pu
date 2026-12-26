@@ -13,8 +13,9 @@
     <meta property="og:url" content="https://opravimpocitac.cz/zasady.html">
     <meta property="og:title" content="Zásady ochrany soukromí | Petr Urban">
     <meta property="og:description" content="Informace o zpracování osobních údajů a používání cookies.">
-    <meta property="og:image" content="https://opravimpocitac.cz/assets/logo.svg">
+    <meta property="og:image" content="https://opravimpocitac.cz/assets/og-image.jpg">
 
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
@@ -70,7 +71,7 @@
             <div class="flex justify-between h-28 items-center">
                 <div class="flex-shrink-0 flex items-center">
                     <a href="/" class="flex items-center">
-                        <img src="assets/logo_it_light.png" alt="Opravím počítač" class="h-20 w-auto">
+                        <img src="assets/logo_it_light.webp" alt="Opravím počítač" class="h-20 w-auto">
                     </a>
                 </div>
                 <div class="hidden md:flex space-x-8 items-center">
@@ -85,7 +86,7 @@
                 </div>
                 <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none">
+                    <button id="mobile-menu-btn" aria-label="Otevřít menu" class="text-slate-600 hover:text-primary focus:outline-none">
                         <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16M4 18h16" />
@@ -130,7 +131,7 @@
                     <li><strong>E‑mail:</strong> <a href="mailto:info@opravimpocitac.cz"
                             class="text-secondary hover:underline">info@opravimpocitac.cz</a></li>
                     <li><strong>Telefon:</strong> +420 704 176 526</li>
-                    <li><strong>Web:</strong> konecwindows10.com</li>
+                    <li><strong>Web:</strong> opravimpocitac.cz</li>
                 </ul>
 
                 <h2 class="text-2xl font-bold text-primary mt-8 mb-4">Jaké údaje zpracovávám</h2>
@@ -161,19 +162,18 @@
                     či provoz webu:</p>
                 <ul class="list-disc pl-5 space-y-1">
                     <li><strong>E‑mailový poskytovatel</strong> – doručení a uchování e‑mailové komunikace.</li>
-                    <li><strong>FormSubmit</strong> – pokud odešlete formulář na webu, služba FormSubmit zprostředkuje
-                        doručení zprávy na e‑mail. Zpracuje údaje, které odešlete ve formuláři. Další informace viz
-                        zásady FormSubmit.</li>
-                    <li><strong>Mapová služba</strong> – vložená mapa může načítat obsah od provozovatele map (a
-                        používat jeho cookies). Načítá se pouze při zobrazení dané části stránky.</li>
+                    <li><strong>Web3Forms a FormSubmit</strong> – pokud odešlete formulář na webu, jedna z těchto služeb
+                        zprostředkuje doručení zprávy na e‑mail. Zpracuje údaje, které odešlete ve formuláři. Další
+                        informace viz zásady dané služby.</li>
+                    <li><strong>Poskytovatelé obsahu webu</strong> – web běží na GitHub Pages a načítá písma z Google
+                        Fonts a styly z Tailwind CDN. Tito poskytovatelé při načtení stránky zpracují vaši IP
+                        adresu.</li>
                 </ul>
 
                 <h2 class="text-2xl font-bold text-primary mt-8 mb-4">Cookies a podobné technologie</h2>
                 <p>
                     Tento web používá pouze technické (nezbytné) cookies nutné pro jeho fungování. Analytické ani
-                    marketingové cookies nejsou nasazeny, proto se nezobrazuje lišta souhlasu. Vložené služby třetích
-                    stran (např. mapy) mohou používat vlastní cookies – řídí se pravidly dané služby a lze je omezit v
-                    nastavení prohlížeče.
+                    marketingové cookies nejsou nasazeny, proto se nezobrazuje lišta souhlasu.
                 </p>
                 <p class="mt-4">
                     <strong>Právní základ:</strong> ePrivacy (Směrnice 2002/58/ES) a zákon č. 127/2005 Sb. o
@@ -205,7 +205,7 @@
                     Tyto zásady mohu průběžně upravovat, aby odrážely skutečný stav zpracování. Aktuální verze je vždy
                     dostupná na této stránce.
                 </p>
-                <p class="mt-4 text-sm text-slate-900">Poslední aktualizace: 8. 9. 2025</p>
+                <p class="mt-4 text-sm text-slate-900">Poslední aktualizace: 26. 12. 2026</p>
             </div>
         </div>
     </main>
@@ -214,14 +214,14 @@
     <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div class="mb-6 flex justify-center">
-                <img src="assets/logo_it-dark.png" alt="Opravím počítač"
+                <img src="assets/logo_it-dark.webp" alt="Opravím počítač"
                     class="h-16 w-auto opacity-80 hover:opacity-100 transition duration-300">
             </div>
             <p class="mb-4 text-sm">
                 Nepoužívám analytické ani marketingové cookies. Pouze technické nutné pro provoz webu. <a
                     href="zasady.html" class="text-secondary hover:underline">Více v zásadách</a>.
             </p>
-            <p class="text-sm">&copy; 2024 Petr Urban - Servis počítačů. Všechna práva vyhrazena.</p>
+            <p class="text-sm">&copy; 2024–2026 Petr Urban - Servis počítačů. Všechna práva vyhrazena.</p>
         </div>
     </footer>
 
